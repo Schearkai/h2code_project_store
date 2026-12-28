@@ -1,0 +1,87 @@
+/* h2agent workspace directory picker modal + non-chat sidebar helpers (dark/light via app vars). */
+.wsp[hidden] { display: none !important; }
+.wsp { position: fixed; inset: 0; z-index: 220; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.wsp-scrim { position: absolute; inset: 0; background: rgba(3, 6, 12, 0.62); backdrop-filter: blur(3px); }
+html[data-theme="light"] .wsp-scrim { background: rgba(15, 23, 42, 0.34); }
+.wsp-dialog {
+  position: relative; z-index: 1; display: flex; flex-direction: column; width: min(600px, 100%);
+  max-height: min(82vh, 720px); background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+html[data-theme="light"] .wsp-dialog { box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22); }
+.wsp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 18px 10px; }
+.wsp-head-copy { min-width: 0; }
+.wsp-title { margin: 0; font-size: 16px; font-weight: 650; }
+.wsp-role { margin: 6px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.wsp-path-row { display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.wsp-up { border: 1px solid var(--border); flex: none; }
+.wsp-up:disabled { opacity: 0.4; cursor: not-allowed; }
+.wsp-path {
+  flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
+  font-family: var(--mono); font-size: 12px; color: var(--text-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wsp-crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; padding: 8px 16px 2px; font-size: 11.5px; }
+.wsp-crumb {
+  border: 0; background: transparent; color: var(--muted); font: inherit; padding: 3px 6px;
+  border-radius: 6px; cursor: pointer; max-width: 190px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.wsp-crumb:hover { background: var(--surface-hover); color: var(--text); }
+.wsp-crumb.is-current { color: var(--text); font-weight: 600; cursor: default; }
+.wsp-crumb-sep { color: var(--faint); font-size: 10px; }
+.wsp-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px 6px; flex-wrap: wrap; }
+.wsp-tools-hint, .wsp-foot-hint { font-size: 11px; color: var(--faint); }
+.wsp-new-form {
+  display: flex; align-items: center; gap: 6px; margin: 0 16px 8px; padding: 8px;
+  border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--surface-2);
+}
+.wsp-new-form[hidden] { display: none !important; }
+.wsp-new-form .input { flex: 1; min-width: 120px; height: 32px; }
+.wsp-error {
+  margin: 0 16px 8px; padding: 8px 10px; border-radius: 9px; background: rgba(239, 83, 80, 0.12);
+  border: 1px solid rgba(239, 83, 80, 0.35); color: #ff9d9a; font-size: 12px; overflow-wrap: anywhere;
+}
+html[data-theme="light"] .wsp-error { color: #b3261e; background: rgba(179, 38, 30, 0.08); }
+.wsp-error[hidden] { display: none !important; }
+.wsp-body { flex: 1; min-height: 150px; max-height: 380px; overflow-y: auto; padding: 4px 10px 8px; }
+.wsp-loading, .wsp-empty { padding: 26px 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.wsp-loading[hidden], .wsp-empty[hidden] { display: none !important; }
+.wsp-list { display: flex; flex-direction: column; gap: 2px; }
+.wsp-row {
+  display: flex; align-items: center; gap: 9px; padding: 8px; border-radius: 9px;
+  cursor: pointer; color: var(--text-2); outline: none;
+}
+.wsp-row:hover, .wsp-row:focus-visible { background: var(--surface-hover); color: var(--text); }
+.wsp-row.is-locked { color: var(--muted); }
+.wsp-row-ico { display: inline-flex; color: var(--accent-2); flex: none; }
+.wsp-row-copy { display: flex; flex-direction: column; min-width: 0; flex: 1; gap: 1px; }
+.wsp-row-name { font-size: 13px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wsp-row-path { font-family: var(--mono); font-size: 10.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wsp-tag { flex: none; font-size: 10px; padding: 2px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-2); }
+.wsp-tag.is-muted { background: var(--surface-2); color: var(--faint); }
+.wsp-del { flex: none; border: 0; color: var(--muted); }
+.wsp-del:disabled { opacity: 0.28; cursor: not-allowed; }
+.wsp-del:not(:disabled):hover { color: #ff8a85; background: rgba(239, 83, 80, 0.12); }
+.wsp-more { padding: 8px; text-align: center; font-size: 11px; color: var(--faint); }
+.wsp-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px;
+  border-top: 1px solid var(--border); flex-wrap: wrap;
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+.wsp-foot-hint { flex: 1; min-width: 140px; line-height: 1.45; }
+.wsp-foot-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.wsp-foot-actions .btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+body.wsp-open { overflow: hidden; }
+/* Non-chat sidebar: session rows are links into the chat page; keep the tree compact like chat. */
+body:not(.page-chat) .side-ws-tree .session-item { cursor: pointer; }
+body:not(.page-chat) .side-ws-tree .session-actions { display: none; }
+@media (max-width: 640px) {
+  .wsp { padding: 10px; align-items: flex-end; }
+  .wsp-dialog { width: 100%; max-height: 88vh; border-radius: 16px 16px 12px 12px; }
+  .wsp-body { max-height: 46vh; }
+  .wsp-foot { padding: 10px 12px; }
+  .wsp-foot-actions { width: 100%; justify-content: flex-end; }
+}

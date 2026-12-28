@@ -1,0 +1,10 @@
+#!/bin/sh
+# h2agent rm shim (POSIX wrapper): forwards arguments to h2agent_rm.py.
+# Required env: H2AGENT_USER and H2AGENT_HOME (or H2AGENT_SETTINGS/H2AGENT_TRASH_DIR);
+# H2AGENT_PYTHON optionally selects the interpreter, H2AGENT_RM_SCRIPT the script path.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+script="$here/h2agent_rm.py"
+if [ -n "$H2AGENT_RM_SCRIPT" ]; then script="$H2AGENT_RM_SCRIPT"; fi
+py=python3
+if [ -n "$H2AGENT_PYTHON" ]; then py="$H2AGENT_PYTHON"; fi
+exec "$py" "$script" "$@"

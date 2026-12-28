@@ -1,0 +1,73 @@
+h2code · h2agent (project/h2agent)
+Copyright 2026 Schear.kai <Schear.kai@gmail.com>
+
+Licensed under the Apache License, Version 2.0. See LICENSE for the full text and
+project/h2agent/OPEN_SOURCE.md for the open-source / derivative-work statement.
+
+Third-party / upstream attributions:
+
+- CodeMirror 5.65.16 — Copyright (C) 2017 by Marijn Haverbeke <marijn@haverbeke.berlin> and others — MIT License.
+  Local offline copy: project/h2agent/http/static/vendor/h2a-codemirror/ (LICENSE included; see vendor README).
+  Upstream: https://github.com/codemirror/codemirror5/tree/5.65.16
+  Local modification: mode/json/json.min.js is a local compatibility shim (not upstream content);
+  the 18 upstream JS/CSS files are unmodified. Used by the h2agent /files workspace file manager.
+
+- BGE small zh v1.5 (bge-small-zh-v1.5) — BAAI / FlagOpen (FlagEmbedding) contributors;
+  ONNX conversion by Xenova (Xenova/bge-small-zh-v1.5) — MIT License.
+  Redistributed unmodified inside project/h2agent/plugins/h2agent-memory-0.12.0.zip under
+  models/bge-small-zh-v1.5/ (upstream revision 75c43b069aac4d136ba6bc1122f995fedcfd2781;
+  see manifest.json and UPSTREAM_README_BAAI.md inside the plugin).
+  Upstream: https://huggingface.co/BAAI/bge-small-zh-v1.5 , https://github.com/FlagOpen/FlagEmbedding ,
+  https://huggingface.co/Xenova/bge-small-zh-v1.5
+  License text: project/h2agent/THIRD_PARTY_LICENSES/bge-small-zh-v1.5-MIT.txt
+
+- browser-use 1.0.12 — Copyright (c) 2024 Gregor Zunic — MIT License.
+  browser-harness 0.1.16 — Copyright (c) 2026 Browser Use — MIT License.
+  Runtime dependencies of the browser-use plugin; not vendored/redistributed in the repository
+  (installed by pip into the plugin-private venv). The plugin zip includes an adapted official
+  Skill under MIT and full license texts LICENSE.browser-use / LICENSE.browser-harness.
+  Upstream: https://github.com/browser-use/browser-use (tag 1.0.12, commit 6cc0b70b6d20d43d41d20fd9c30e4e4888c78feb),
+  https://github.com/browser-use/browser-harness
+  License texts: project/h2agent/THIRD_PARTY_LICENSES/browser-use-MIT.txt ,
+  project/h2agent/THIRD_PARTY_LICENSES/browser-harness-MIT.txt
+
+- DeepSeek Harness Computer Use (CUA) 0.3.0-rc.2 — MIT License.
+  Native helper bundles from @deepseek-ai/dsh-cua-macos and @deepseek-ai/dsh-cua-windows are
+  embedded in project/h2agent/plugins/computer-use-0.1.1.zip (helpers/darwin-arm64,
+  helpers/darwin-x64, helpers/win-x64) with the Cua Driver, computer-use-icon and
+  frame-forwarding license files. The Windows helper also bundles third-party .NET assemblies
+  under their upstream licenses. Upstream: https://github.com/deepseek-ai/deepseek-harness
+  (packages/computer-use). License texts:
+  project/h2agent/THIRD_PARTY_LICENSES/DeepSeek-Harness-CUA-MIT.txt ,
+  project/h2agent/THIRD_PARTY_LICENSES/DeepSeek-Harness-CUA-Windows-MIT.txt ,
+  project/h2agent/THIRD_PARTY_LICENSES/Cua-Driver-LICENSE.txt ,
+  project/h2agent/THIRD_PARTY_LICENSES/computer-use-icon-LICENSE.txt ,
+  project/h2agent/THIRD_PARTY_LICENSES/frame-forwarding-LICENSE.txt
+
+- DeepSeek-Balance-Whale-Widget — Copyright (c) 2026 MeteorNOX — MIT License (code; upstream art assets not MIT).
+  h2agent-whale is a derivative creation / independent rewrite inspired by the upstream widget
+  (interaction, classic cloud-bubble outline, pricing ideas); upstream code/assets are not bundled
+  and upstream images/audio/gifs are not used. See h2agent-whale/NOTICE.md inside
+  project/h2agent/plugins/h2agent-whale-0.12.0.zip and project/h2agent/OPEN_SOURCE.md.
+  Upstream: https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget
+  License text: project/h2agent/THIRD_PARTY_LICENSES/DeepSeek-Balance-Whale-Widget-MIT.txt
+
+- DeepSeek Harness SDK / runtime 0.3.0rc2 — MIT License (+ upstream THIRD_PARTY_NOTICES).
+  Runtime dependency only; the runtime/CLI is not vendored or redistributed in this repository or plugin zips.
+  The patched @deepseek-ai/dsh-sdk-client 0.3.0-rc.2 copy is vendored at
+  project/h2agent/vendor/dsh-sdk-client (local launch patch) and copied into DSH profiles for the
+  external-process subagent provider; see vendor/dsh-sdk-client/README.h2agent.md.
+  License text: project/h2agent/THIRD_PARTY_LICENSES/DeepSeek-Harness-SDK-Client-MIT.txt.
+  Upstream: https://github.com/deepseek-ai/deepseek-harness
+
+- Runtime-installed third-party market plugins (e.g. dsh-ops, dsh-tool-epub) are installed by the
+  system at runtime under .h2 and are not bundled in this repository; their own licenses apply.
+
+- User-supplied avatar: 鲸鱼娘.png (inside h2agent-whale zip as assets/whale-girl.png) is provided
+  by the user for the whale widget; it is not an upstream asset and is not licensed under Apache-2.0.
+
+- Built-in plugin archives (guard 0.12.0; h2code-dev/browser-control/memory/skill-learn 0.12.0; whale 0.12.1; browser-use 0.1.1) contain their own license files; h2agent-whale also carries
+  NOTICE.md; h2agent-memory bundles the BGE model (MIT); browser-use bundles the adapted Skill and MIT license files. See project/h2agent/OPEN_SOURCE.md §4.
+
+All other h2agent code, UI, plugins and documentation are original work by Schear.kai under Apache-2.0.
+See the repository root NOTICE for repository-wide notices.

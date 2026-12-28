@@ -1,0 +1,14 @@
+{
+  "projects": [
+    {
+      "id": "h2agent",
+      "name": "h2agent",
+      "version": "0.17.3",
+      "path": "projects/h2agent",
+      "dist": "dist/h2agent-0.17.3.zip",
+      "sha256": "cd2483138fc527bdb2746e50e3e35e5d188a64ab10f8c12bfd183ac5806ac48f",
+      "size": 1445430,
+      "source": "official"
+    }
+  ]
+}

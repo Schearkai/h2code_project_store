@@ -1,0 +1,19 @@
+/* h2agent: team/subagent panel and subagent trajectory blocks */
+.h2a-team-wrap[hidden] { display: none !important; }
+.h2a-team { display: flex; flex-direction: column; gap: 8px; }
+.h2a-team-empty { color: var(--text-muted); font-size: 12.5px; }
+.h2a-agent { border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: var(--radius); background: var(--surface-2); padding: 8px 10px; }
+.h2a-agent-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.h2a-agent-name { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.h2a-agent-meta { color: var(--text-muted); font-size: 11.5px; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.h2a-agent-msg { margin-top: 6px; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.h2a-agent-tools { margin-top: 4px; color: var(--text-muted); font-size: 11.5px; overflow-wrap: anywhere; }
+.h2a-team-tasks { border-top: 1px dashed var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.h2a-team-task { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; font-size: 12.5px; }
+.h2a-team-task-id { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+.h2a-msg-subagent { border-left: 3px solid var(--primary); }
+.h2a-msg-subagent .h2a-msg-role { color: var(--primary); }
+.h2a-tool.is-subagent { border-left-color: var(--primary); }
+@media (max-width: 700px) {
+  .h2a-agent-head { align-items: flex-start; }
+}

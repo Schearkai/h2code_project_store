@@ -1,0 +1,19 @@
+{
+  "name": "H2Agent 智能体",
+  "version": "0.17.3",
+  "description": "h2agent: DeepSeek Harness powered agent inside h2code; per-user workspaces/sessions/models, guard, approvals, automation.",
+  "enabled": true,
+  "entry": {
+    "module": "h2agent",
+    "class": "H2Agent"
+  },
+  "settings": {
+    "ui": {
+      "title": "H2Agent 智能体",
+      "local_auth": true
+    },
+    "official_plugins": {
+      "base_url": "https://schear.cn/api"
+    }
+  }
+}

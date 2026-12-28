@@ -1,0 +1,58 @@
+/* h2agent API config page. */
+.api-page { max-width: 1180px; }
+.api-card { background: var(--surface, var(--bg-2, #fff)); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin: 0 0 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .03); }
+.api-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.api-card-head h2 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+.api-card h3 { margin: 18px 0 8px; font-size: 14px; color: var(--text); }
+.api-tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--text-2); background: var(--bg, rgba(127, 127, 127, .1)); border: 1px solid var(--border); white-space: nowrap; }
+.api-hint { margin: 0 0 10px; color: var(--text-2); font-size: 13px; line-height: 1.75; }
+.api-field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; min-width: 0; }
+.api-label { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.api-input-row { display: flex; align-items: center; gap: 8px; }
+.api-input-row .api-input { flex: 1; min-width: 0; }
+.api-input { width: 100%; min-height: 36px; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg, #fff); color: var(--text); font-size: 13px; font-family: inherit; }
+.api-input:focus { outline: 2px solid var(--accent, #4f7cff); outline-offset: 1px; }
+.api-token-input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .01em; }
+.api-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.api-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 4px; }
+.api-inline-field { margin: 0; flex-direction: row; align-items: center; gap: 8px; }
+.api-inline-field .api-input { width: auto; min-width: 140px; }
+.api-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-3, var(--text-2)); font-size: 12px; line-height: 1.7; margin: 10px 0 0; }
+.api-meta code, .api-hint code, .api-notes code { font-size: 12px; }
+.api-on { color: var(--success, #1a9b62); }
+.api-off { color: var(--danger, #d44b4b); }
+.api-auth-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg, rgba(127, 127, 127, .06)); color: var(--text-2); font-size: 12px; line-height: 1.75; border: 1px dashed var(--border); }
+.api-session-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.api-session-title { font-size: 15px; font-weight: 650; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.api-last { margin: 12px 0 6px; }
+.api-last-text { margin-top: 4px; padding: 10px 12px; border-radius: 10px; background: var(--bg, rgba(127, 127, 127, .06)); color: var(--text); font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; max-height: 150px; overflow: auto; }
+.api-form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.api-empty { padding: 12px 14px; border: 1px dashed var(--border); border-radius: 10px; color: var(--text-2); font-size: 13px; line-height: 1.75; margin: 8px 0; }
+.api-rebuild { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.api-rebuild summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text); }
+.api-sub { margin-bottom: 6px; }
+.api-endpoint { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.api-endpoint:last-child { border-bottom: 0; }
+.api-method { display: inline-block; min-width: 46px; text-align: center; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .02em; }
+.api-method-post { color: #1e6f4d; background: rgba(35, 160, 100, .14); }
+.api-method-get { color: #2756a8; background: rgba(60, 120, 230, .14); }
+.api-path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.api-endpoint-desc { color: var(--text-2); font-size: 12px; }
+.api-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 4px; }
+.api-code { margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: #1e1f24; color: #e8e8ee; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.65; overflow: auto; max-height: 360px; tab-size: 2; }
+.api-code code { color: inherit; background: transparent; padding: 0; font-size: inherit; }
+.api-table-wrap { overflow-x: auto; margin: 6px 0 14px; border: 1px solid var(--border); border-radius: 10px; }
+.api-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.api-table th, .api-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.65; }
+.api-table th { background: var(--bg, rgba(127, 127, 127, .06)); font-weight: 650; color: var(--text-2); white-space: nowrap; }
+.api-table tr:last-child td { border-bottom: 0; }
+.api-table code { font-size: 12px; }
+.api-notes { margin: 8px 0 0; padding-left: 20px; color: var(--text-2); font-size: 13px; line-height: 1.8; }
+.api-notes li { margin: 5px 0; }
+.api-btn-ico { display: inline-flex; align-items: center; margin-right: 3px; }
+@media (max-width: 880px) {
+  .api-form-grid { grid-template-columns: 1fr; }
+  .api-doc-grid { grid-template-columns: 1fr; }
+  .api-card { padding: 16px; }
+  .api-input-row { flex-wrap: wrap; }
+}

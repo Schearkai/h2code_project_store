@@ -1,0 +1,32 @@
+/* h2agent usage & trajectory page */
+.h2a-usage-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.h2a-usage-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); padding: 10px 12px; min-width: 0; }
+.h2a-usage-card-label { color: var(--text-muted); font-size: 11.5px; }
+.h2a-usage-card-value { font-size: 20px; font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+.h2a-usage-card-sub { color: var(--text-muted); font-size: 11px; margin-top: 2px; overflow-wrap: anywhere; }
+.h2a-usage-daily { display: flex; flex-direction: column; gap: 6px; }
+.h2a-usage-day { display: grid; grid-template-columns: 92px minmax(0, 1fr) 70px; gap: 8px; align-items: center; font-size: 12px; }
+.h2a-usage-day-label { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
+.h2a-usage-day-vals { color: var(--text-muted); font-size: 11px; text-align: right; font-family: var(--font-mono); }
+.h2a-usage-bars { display: flex; flex-direction: column; gap: 3px; }
+.h2a-usage-bar-track { height: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.h2a-usage-bar { height: 100%; background: var(--primary); border-radius: 999px; min-width: 2px; }
+.h2a-usage-bar.is-tools { background: var(--info, #38bdf8); }
+.h2a-usage-bar.is-messages { background: var(--success, #22c55e); }
+.h2a-w-0 { width: 0%; } .h2a-w-1 { width: 10%; } .h2a-w-2 { width: 20%; } .h2a-w-3 { width: 30%; }
+.h2a-w-4 { width: 40%; } .h2a-w-5 { width: 50%; } .h2a-w-6 { width: 60%; } .h2a-w-7 { width: 70%; }
+.h2a-w-8 { width: 80%; } .h2a-w-9 { width: 90%; } .h2a-w-10 { width: 100%; }
+.h2a-usage-table-wrap { overflow-x: auto; }
+.h2a-usage-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.h2a-usage-table th, .h2a-usage-table td { text-align: left; padding: 6px 8px; border-bottom: 1px dashed var(--border); vertical-align: top; }
+.h2a-usage-table th { color: var(--text-muted); font-weight: 600; font-size: 11.5px; white-space: nowrap; }
+.h2a-usage-table td.is-num { font-family: var(--font-mono); white-space: nowrap; }
+.h2a-usage-table .h2a-usage-title { font-weight: 600; max-width: 240px; overflow-wrap: anywhere; }
+.h2a-usage-empty { color: var(--text-muted); font-size: 12.5px; padding: 8px 0; }
+.h2a-usage-sub { color: var(--text-muted); font-size: 11.5px; }
+@media (max-width: 1000px) { .h2a-usage-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .h2a-usage-cards { grid-template-columns: minmax(0, 1fr); }
+  .h2a-usage-day { grid-template-columns: 78px minmax(0, 1fr); }
+  .h2a-usage-day-vals { grid-column: 2; text-align: left; }
+}

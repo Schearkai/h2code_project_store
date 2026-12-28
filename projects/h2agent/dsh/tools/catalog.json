@@ -1,0 +1,452 @@
+{
+  "source": "DSH runtime 0.3.0-rc.2 static tool catalog (base composition; plugin-provided tools appear at runtime)",
+  "tool_sources": {
+    "dsh-preset": [
+      "apply_patch",
+      "ask_user_question",
+      "bash",
+      "cordis_inspect",
+      "create_goal",
+      "edit",
+      "get_goal",
+      "job_kill",
+      "job_list",
+      "job_output",
+      "list_agents",
+      "list_subagent_models",
+      "plugin_manager",
+      "present",
+      "read_image",
+      "schedule_create",
+      "schedule_edit",
+      "schedule_list",
+      "schedule_view",
+      "send_message",
+      "skill",
+      "subagent",
+      "subagent_fork",
+      "todo_write",
+      "update_goal",
+      "wait_agent",
+      "web_fetch",
+      "web_search",
+      "workflow",
+      "write",
+      "team_task_create",
+      "team_task_get",
+      "team_task_list",
+      "team_task_update",
+      "run_code"
+    ]
+  },
+  "web_search_lane_readiness": {
+    "tool": "web_search",
+    "conditional": true,
+    "lanes": {
+      "deepseek": {
+        "ready": true,
+        "reason": "deepseek-official/deepseek-account 路由优先 dsh-web-search-deepseek；h2agent 为 DeepSeek 用户注入 DEEPSEEK_API_KEY，tool-web 的 searchReady 为真，运行时注册 web_search。"
+      },
+      "openai-compatible": {
+        "ready": false,
+        "reason": "h2agent-openai 仅有 H2AGENT_LLM_KEY；deepseek-search-api 无 DeepSeek 凭据，searchReady 为假，运行时撤下 web_search，仅保留 web_fetch。"
+      }
+    },
+    "note": "静态目录按 DeepSeek 就绪场景列出 web_search 并计入 standard 35 / team 39 / chat 2；mode_counts 未按运行时条件扣减。"
+  },
+  "mode_counts": {
+    "standard": 30,
+    "team": 34,
+    "minimal": 2,
+    "chat": 2,
+    "ptc": 1,
+    "mcp": 7
+  },
+  "builtin_total": 35,
+  "mcp_tools": [
+    {
+      "name": "h2code_overview",
+      "description": "仓库总览：项目/路由/API/文档/约定（只读）"
+    },
+    {
+      "name": "h2code_read",
+      "description": "读取仓库内允许的 UTF-8 文件（路径限制/敏感排除/行范围）"
+    },
+    {
+      "name": "h2code_search",
+      "description": "仓库文本/正则搜索（结果上限；跳过敏感与运行时文件）"
+    },
+    {
+      "name": "h2code_docs",
+      "description": "列出或读取 docs/project 与 docs/h2code 文档"
+    },
+    {
+      "name": "h2code_check",
+      "description": "运行允许的只读检查：ruff / node-check / pytest"
+    },
+    {
+      "name": "h2code_scaffold",
+      "description": "按 h2code 规范生成新页面/API 等脚手架"
+    },
+    {
+      "name": "h2code_project_control",
+      "description": "项目生命周期内部控制：status/reload/start/stop（run/control 通道，无需命令；system/admin）"
+    }
+  ],
+  "tools": [
+    {
+      "name": "apply_patch",
+      "group": "文件与编辑",
+      "description": "Create, update, delete, or move UTF-8 text files with one patch; prefer it over multiple edit calls when a change spans several files or separated regions.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "ask_user_question",
+      "group": "扩展与运行时",
+      "description": "Ask the user a concise question when you need confirmation, a choice, or missing information before proceeding. An answer item with empty selected and no custom means the user skipped that question: continue without it, do not...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "bash",
+      "group": "终端与作业",
+      "description": "Execute a bash command (`bash -c`) and return its stdout/stderr. Each call runs in a fresh shell; pass `workdir` instead of using `cd`. Managed `$DSH_*` variables expose current harness environment facts. Long output is truncat...",
+      "modes": [
+        "standard",
+        "team",
+        "minimal"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "cordis_inspect",
+      "group": "扩展与运行时",
+      "description": "Inspect runtime APIs before writing or configuring plugins. Omit query to discover providers, methods, and input schemas; then query an exact entry from that directory. Read-only: cannot invoke business Service methods or modif...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "create_goal",
+      "group": "规划与目标",
+      "description": "Create a persisted goal that keeps this session working across automatic continuation rounds. Use it when the direct human request is a long-running objective, even if the user did not say \"goal\"; not for single-turn work.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "edit",
+      "group": "文件与编辑",
+      "description": "Edit an existing UTF-8 text file by replacing literal text.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "get_goal",
+      "group": "规划与目标",
+      "description": "Read the current session goal, including the id and revision that update_goal requires.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "job_kill",
+      "group": "终端与作业",
+      "description": "Request cancellation of a running background job.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "job_list",
+      "group": "终端与作业",
+      "description": "List your background jobs (running and finished) with their ids, kinds, and statuses.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "job_output",
+      "group": "终端与作业",
+      "description": "Read a background job: output since the previous read for stream jobs, or the result of a finished final-output job.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "list_agents",
+      "group": "团队与子代理",
+      "description": "List your entire subagent tree: the root agent and all reachable continuable descendants, including yourself. Shared capacity reports running/limit; do not spawn more agents when capacity is limited. Rows carry names, descripti...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "list_subagent_models",
+      "group": "团队与子代理",
+      "description": "Inspect the routes available for explicit subagent model selection. No arguments: authorized providers. `provider`: that provider's authorized models. `provider` + `model`: that model and its reasoning efforts.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "plugin_manager",
+      "group": "扩展与运行时",
+      "description": "List plugins or bundles in the current profile, enable or disable them, install a bundle, or remove an installed bundle. Every action requires danger-full-access permission or approval for this call. Approval does not change th...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "present",
+      "group": "文件与编辑",
+      "description": "Declare existing files as final deliverables for the user. Hosts may show presented files only after your turn ends, so call it once the files are final. If the user needs to review files earlier, such as before a tool call tha...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "read_image",
+      "group": "文件与编辑",
+      "description": "Read a PNG/JPEG/WebP/GIF file and return the image itself. Large images are downscaled automatically; do not install image libraries or create thumbnails to inspect an image.",
+      "modes": [
+        "standard",
+        "team",
+        "minimal"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "schedule_create",
+      "group": "调度与自动化",
+      "description": "Create a scheduled task. At each occurrence of rrule, prompt is delivered to the target session as a scheduled message from the user. The result includes the task id and the next occurrence as scheduledAt in UTC and scheduledAt...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "schedule_edit",
+      "group": "调度与自动化",
+      "description": "Update, pause, resume, or delete one scheduled task by id. Deleting does not retract queued messages.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "schedule_list",
+      "group": "调度与自动化",
+      "description": "List scheduled tasks, including tasks created from other sessions. Active tasks come first, ordered by scheduledAt.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "schedule_view",
+      "group": "调度与自动化",
+      "description": "View one scheduled task by id.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "send_message",
+      "group": "团队与子代理",
+      "description": "Send a message to an agent. A working agent receives it at its next step; an idle agent starts a new turn with it. Returns delivery confirmation.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "skill",
+      "group": "扩展与运行时",
+      "description": "Load the full instructions for a skill. Call it before acting on a task that names or clearly matches a skill in the session skill catalog.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "subagent",
+      "group": "团队与子代理",
+      "description": "Delegate a self-contained task to a subagent (a separate agent that works in its own context) to offload focused, independent work — research, a scoped implementation, an analysis — so it does not consume this conversation's co...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "subagent_fork",
+      "group": "团队与子代理",
+      "description": "Delegate a task to a subagent that inherits this conversation: a child agent seeded with all completed turns so far (it does not see the current in-flight turn). Use this when the subtask builds on this conversation's context —...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "todo_write",
+      "group": "规划与目标",
+      "description": "Record and update a task list to plan multi-step work and show progress; skip it for trivial single-step tasks. Add one todo per concrete step before you start. While work remains, keep the todos being worked on `in_progress`,...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "update_goal",
+      "group": "规划与目标",
+      "description": "Update the current goal.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "wait_agent",
+      "group": "团队与子代理",
+      "description": "Wait for input at your next step, including agent messages, completion notifications, and user steering. Returns immediately if new input is pending. `timedOut: false` means new input is pending. Pending input is delivered to t...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "web_fetch",
+      "group": "网络与运行时",
+      "description": "Fetch the content of a specific HTTP(S) URL and return it decoded to text.",
+      "modes": [
+        "standard",
+        "team",
+        "chat"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "web_search",
+      "group": "网络与运行时",
+      "description": "Search the web for current information. Uses DeepSeek native web search (web-search-deepseek) with the DeepSeek API key / DeepSeek model route (h2agent sets DEEPSEEK_API_KEY for DeepSeek users); when no usable search credential is available the runtime withdraws this tool and only web_fetch is offered. OpenAI-compatible routes have no search backend by default.",
+      "modes": [
+        "standard",
+        "team",
+        "chat"
+      ],
+      "team_only": false,
+      "conditional": true,
+      "lanes": {
+        "deepseek": "ready",
+        "openai-compatible": "withdrawn"
+      }
+    },
+    {
+      "name": "workflow",
+      "group": "规划与目标",
+      "description": "Run a JavaScript workflow script that orchestrates subagents at scale. Use this for work that fans out across many independent pieces — an audit over many files, a migration, multi-angle research, adversarial verification of fi...",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "write",
+      "group": "文件与编辑",
+      "description": "Create or fully replace a UTF-8 text file.",
+      "modes": [
+        "standard",
+        "team"
+      ],
+      "team_only": false
+    },
+    {
+      "name": "team_task_create",
+      "group": "团队与子代理",
+      "description": "Create one unowned pending task on the shared Team task board.",
+      "modes": [
+        "team"
+      ],
+      "team_only": true
+    },
+    {
+      "name": "team_task_get",
+      "group": "团队与子代理",
+      "description": "Read the complete latest value of one shared task before changing or executing it.",
+      "modes": [
+        "team"
+      ],
+      "team_only": true
+    },
+    {
+      "name": "team_task_list",
+      "group": "团队与子代理",
+      "description": "List shared tasks, including readiness, owner, revision, blockers, and write-scope warnings.",
+      "modes": [
+        "team"
+      ],
+      "team_only": true
+    },
+    {
+      "name": "team_task_update",
+      "group": "团队与子代理",
+      "description": "Compare-and-set a shared task action using the latest revision from team_task_get or team_task_list.",
+      "modes": [
+        "team"
+      ],
+      "team_only": true
+    },
+    {
+      "name": "run_code",
+      "group": "PTC 代码执行",
+      "description": "Execute a TypeScript program against the available tools. Takes two required arguments: `code`, the program to execute, and `description`, a short summary of what the program does. Call tools as `await tools.name(args)` per the...",
+      "modes": [
+        "ptc"
+      ],
+      "team_only": false
+    }
+  ]
+}

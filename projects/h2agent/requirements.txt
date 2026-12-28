@@ -1,0 +1,19 @@
+# h2agent 专属依赖（h2code 核心 cryptography 由 requirements-core.txt 安装，不在此重复）
+# 由 install.py 扫描 project/* 时引用；根 requirements.txt 只聚合核心 + example + sys
+# 版本按 2026-12-22 实跑/跨平台 wheel 核对锁定（仅 Python 3.14.x；3.15+ 无 cp315 wheel，不支持）。
+#
+# 平台覆盖（dsh runtime 0.3.0rc2 官方 wheel）：
+#   - macOS 14+：arm64 / x86_64；
+#   - Linux：x86_64 / aarch64（manylinux_2_28，glibc >= 2.28；Alpine/musl 无 wheel）；
+#   - Windows：x64（win_amd64；无 win_arm64 wheel）。
+# 1) SDK 自动带 deepseek-harness-runtime-bin（dsh CLI）。
+# 2) 记忆插件的本地 ONNX embedding（bge-small-zh-v1.5）：numpy、onnxruntime、tokenizers；
+#    onnxruntime 的 flatbuffers / protobuf 等由 pip 自动解析。
+#    onnxruntime 1.32.0 无 macOS x86_64 wheel（Intel Mac 自动跳过，记忆 embedding 降级 FTS）；
+#    tokenizers / numpy 在 Intel Mac 仍有 x86_64 wheel。
+deepseek-harness-sdk==0.3.0rc2
+numpy==2.4.2
+# Windows 无系统 IANA 时区库：cron/automation 的 zoneinfo 需要 tzdata（2026-12-22 实跑锁定 2026.6）。
+tzdata==2026.6; platform_system == "Windows"
+onnxruntime==1.32.0; platform_system != "Darwin" or platform_machine == "arm64"
+tokenizers==0.22.2

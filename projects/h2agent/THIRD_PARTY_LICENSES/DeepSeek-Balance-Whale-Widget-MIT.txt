@@ -1,0 +1,28 @@
+MIT License
+
+DeepSeek-Balance-Whale-Widget
+Upstream: https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget
+Copyright (c) 2026 MeteorNOX
+
+Attribution applies to the upstream code/license (MIT) whose ideas and classic cloud-bubble outline
+are acknowledged by h2agent-whale. Upstream art/audio/gif assets are explicitly excluded from MIT
+by the upstream PROVENANCE and are NOT used here; the avatar in h2agent-whale is user-supplied
+(鲸鱼娘.png). h2agent-whale is an independent rewrite; see its NOTICE.md and project/h2agent/OPEN_SOURCE.md.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,12 @@
+{
+  "name": "h2agent-subagent-guidance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "H2agent host plugin: inject subagent delegation routing guidance into the DSH system prompt.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  }
+}

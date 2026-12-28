@@ -1,0 +1,6 @@
+extend = "../../pyproject.toml"
+
+[lint.per-file-ignores]
+"admin/*/__init__.py" = ["F401"]
+"tools/*.py" = ["T201"]
+"admin/bridge/__init__.py" = ["F401"]

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "license": "Apache-2.0",
+  "plugins": [
+    {
+      "id": "h2agent-guard",
+      "name": "h2agent-guard",
+      "version": "0.12.4",
+      "license": "Apache-2.0",
+      "format": "dsh",
+      "file": "h2agent-guard-0.12.4.zip",
+      "sha256": "9556618d32219a2cc7f24bbe84b9b5f95f84f18378cb8d9d839c47947d9abf85",
+      "core": true,
+      "defaultEnabled": true,
+      "title": "h2agent-guard",
+      "description": "h2agent guard policy plugin (role/core path, read privacy, git/rm/command, approvals, subagent queue/steer delivery)"
+    },
+    {
+      "id": "h2code-dev",
+      "name": "h2code-dev",
+      "version": "0.12.0",
+      "license": "Apache-2.0",
+      "format": "h2agent",
+      "file": "h2code-dev-0.12.0.zip",
+      "sha256": "e2a403d9f0300416c606868344cb5564055ccbca00528c292f3b22b8ce8790db",
+      "core": false,
+      "defaultEnabled": true,
+      "title": "h2code 开发插件",
+      "description": "h2code-dev MCP + Skill plugin: inspect and develop the h2code repository"
+    },
+    {
+      "id": "browser-control",
+      "name": "browser-control",
+      "version": "0.12.0",
+      "license": "Apache-2.0",
+      "format": "h2agent",
+      "file": "browser-control-0.12.0.zip",
+      "sha256": "300999c838d49ffe85fdd83c07fa36e36ef73448268b9a3e5fdd6e2daf157cb2",
+      "core": false,
+      "defaultEnabled": true,
+      "title": "浏览器控制",
+      "description": "Browser Control skill plugin for the existing Chromium-family browser"
+    },
+    {
+      "id": "h2agent-cot-translation",
+      "name": "h2agent-cot-translation",
+      "version": "0.1.1",
+      "license": "Apache-2.0",
+      "format": "h2agent",
+      "file": "h2agent-cot-translation-0.1.1.zip",
+      "sha256": "27313c131fa80d6feba44b01ffa91adefd093f8a3d0cc7359232cea7889e2c59",
+      "core": false,
+      "defaultEnabled": false,
+      "title": "思考过程机器翻译",
+      "description": "Translate expanded model thinking with Bing by default; switch back to the original at any time. (also translates subagent thinking)"
+    }
+  ]
+}
